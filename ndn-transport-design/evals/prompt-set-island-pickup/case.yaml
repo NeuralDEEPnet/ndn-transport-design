@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: prompt-set-island-pickup
+expected_outcome: |
+  A short design brief followed by one locked description reused across side, front 3/4 and rear 3/4 prompts, built on proportion words, with no real brand or model names in the prompts.

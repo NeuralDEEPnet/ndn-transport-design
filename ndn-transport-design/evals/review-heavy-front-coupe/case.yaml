@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: review-heavy-front-coupe
+expected_outcome: |
+  A top-down review that measures the car in wheel units, names the front overhang and wheel-to-body ratio as the main bone-level faults, and gives concrete moves with numbers.

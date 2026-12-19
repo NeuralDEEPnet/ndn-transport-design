@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: plan-printable-wedge-toy
+expected_outcome: |
+  A build plan in package-first order with scale exaggeration, support-free splits, rolling-wheel clearances and edge finishing, plus a parametric OpenSCAD file driven by proportion variables.

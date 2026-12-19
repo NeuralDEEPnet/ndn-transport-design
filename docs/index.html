@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transport design handbook</title>
+<meta name="claude:search" content="Neural Deep Net's illustrated handbook of transport and industrial design principles: package, proportion in wheel units, stance, surfacing, graphics and edge finishing. Includes a live proportion checker that compares a vehicle's dimensions with archetype ranges and a weighted critique scorecard. Paper and ink Bauhaus layout with diagrams. Also a car design manual, vehicle styling guide, design critique tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* NDN brand layer: paper ground for reading, ink slabs for diagrams, one cyan signal per slab.
+     layout: 12-col idea collapsed to a 2-col grid (text | figure) that stacks on phones */
+  --ink-deep:#141417; --ink:#222226; --bone:#e7e1d7; --paper:#f6f3ec;
+  --copper:#cf6628; --gold:#f6bd4f; --blue:#217bb6; --cyan:#2bb4db;
+  --muted:#5d5a55; --rule:rgba(20,20,23,.14);
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink-deep);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:500;letter-spacing:-.025em;line-height:1.05;text-wrap:balance;margin:0}
+p{margin:0 0 14px;max-width:65ch}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.caps{font:700 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.hud{font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:72px 0;border-top:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.num{display:block;color:var(--copper);margin-bottom:14px}
+h2{font-size:clamp(30px,4.6vw,48px);margin-bottom:20px}
+h3{font-size:20px;margin:26px 0 8px;letter-spacing:-.015em}
+.slab{background:var(--ink-deep);color:var(--bone);padding:20px}
+.slab svg{display:block;width:100%;height:auto}
+.slab figcaption{margin-top:12px;opacity:.72}
+figure{margin:0}
+ul.tight{margin:0 0 14px;padding-left:18px;max-width:65ch}
+ul.tight li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font:700 11px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr);gap:28px}section{padding:52px 0}.wrap{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--paper);position:relative;overflow:hidden}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:0;min-height:440px}
+.cover .txt{padding:56px 24px 48px 0;display:flex;flex-direction:column;justify-content:flex-end}
+.cover h1{font-size:clamp(44px,8vw,92px);letter-spacing:-.04em;line-height:.94}
+.cover .lead{font-size:18px;color:var(--muted);margin-top:20px;max-width:42ch}
+.cover .art{position:relative;min-height:320px}
+.cover .art svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .logo{position:absolute;left:8%;top:50%;transform:translateY(-58%);width:min(38%,168px);aspect-ratio:1;border-radius:22.27%}
+.lockup{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-bottom:auto;padding-bottom:40px}
+.lockup b{font-weight:500;font-size:15px;letter-spacing:-.015em;white-space:nowrap}
+@media (max-width:820px){.cover .wrap{grid-template-columns:minmax(0,1fr)}.cover .txt{padding:36px 0 28px;order:2}.cover .art{min-height:240px;margin:0 -18px}}
+</style>
+<header class="cover">
+  <div class="wrap">
+    <div class="txt">
+      <div class="lockup"><b>Neural Deep Network</b><span class="hud" style="color:var(--muted)">AI design agents · 3D printing</span></div>
+      <h1>Transport design handbook</h1>
+      <p class="lead">Basic principles for designing vehicles and products, in the order a studio applies them: package, bones, muscles, graphics, details.</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 560 440" preserveAspectRatio="xMidYMid slice">
+        <rect x="0" y="0" width="250" height="440" fill="#141417"/>
+        <line x1="0" y1="372" x2="250" y2="372" stroke="#2bb4db"/><line x1="0" y1="380" x2="250" y2="380" stroke="#2bb4db" opacity=".5"/><line x1="0" y1="388" x2="250" y2="388" stroke="#2bb4db" opacity=".25"/>
+        <rect x="266" y="-16" width="170" height="170" fill="#cf6628"/>
+        <circle cx="351" cy="256" r="85" fill="#f6bd4f"/>
+        <path d="M452 190 L560 440 L344 440 Z" fill="#217bb6"/>
+      </svg>
+      <img class="logo" src="data:image/jpeg;base64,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" alt="Neural Deep Network logo">
+    </div>
+  </div>
+</header>
+
+<style>
+.order{display:grid;gap:2px;margin-top:8px}
+.order div{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:baseline;padding:14px 16px;background:var(--ink-deep);color:var(--bone)}
+.order div:nth-child(1){margin-right:0}.order div:nth-child(2){margin-right:5%}.order div:nth-child(3){margin-right:10%}.order div:nth-child(4){margin-right:15%}.order div:nth-child(5){margin-right:20%}
+.order b{font-weight:500;font-size:18px;letter-spacing:-.015em}
+.order span{opacity:.72;font-size:14px}
+.order i{font:400 11px var(--mono);font-style:normal;color:var(--gold)}
+@media (max-width:820px){.order div{grid-template-columns:32px minmax(0,1fr);margin-right:0!important}.order span{grid-column:2}}
+</style>
+<section id="order"><div class="wrap grid">
+  <div>
+    <span class="caps num">00 · The order</span>
+    <h2>Structure before surface</h2>
+    <p>Studios judge a design in levels, top down. A fault at one level cannot be repaired at a lower one: a beautiful lamp does not rescue a cabin in the wrong place.</p>
+    <p>The three middle levels follow the bones, muscles and graphics framework taught by Car Design News. This handbook adds the package above it and the details below.</p>
+    <p>When something looks wrong, find the highest level where it is wrong. Fix that first. Everything beneath will change anyway.</p>
+  </div>
+  <div class="order" role="list">
+    <div role="listitem"><i>L0</i><b>Purpose and package</b><span>Who and what is inside. Hard points.</span></div>
+    <div role="listitem"><i>L1</i><b>Bones</b><span>Proportion and stance for this kind of vehicle.</span></div>
+    <div role="listitem"><i>L2</i><b>Muscles</b><span>Surfaces that hold light and one gesture.</span></div>
+    <div role="listitem"><i>L3</i><b>Graphics</b><span>Glass, lamps and openings as one face.</span></div>
+    <div role="listitem"><i>L4</i><b>Details and CMF</b><span>Edges, part breaks, colour, material, finish.</span></div>
+  </div>
+</div></section>
+
+<section id="proportion"><div class="wrap grid">
+  <div>
+    <span class="caps num">01 · Package and proportion</span>
+    <h2>Measure it in wheels</h2>
+    <p>Place people, wheels, powertrain and structure before drawing a body. Then read the side view using the tyre diameter as the unit. Roughly three wheels fit between the axles of most cars, and a car is about two wheels tall.</p>
+    <h3>What the layout does</h3>
+    <ul class="tight">
+      <li><b>Front drive, transverse engine:</b> longer front overhang, short dash-to-axle, cabin forward.</li>
+      <li><b>Rear drive, longitudinal engine:</b> short front overhang, long dash-to-axle, cabin rearward.</li>
+      <li><b>Mid engine:</b> cabin far forward, short cut-off tail.</li>
+      <li><b>Electric skateboard:</b> long wheelbase, wheels at the corners, and a free choice the designer has to make.</li>
+    </ul>
+    <p>Dash-to-axle is the fastest read of what a car is. The question is never whether it is long enough, only whether it is right for the layout.</p>
+  </div>
+  <figure class="slab">
+    <svg viewBox="0 0 700 400" role="img" aria-label="Side view of a coupé on a grid of wheel diameters, with wheelbase, overhangs, height and dash-to-axle marked">
+      <g stroke="#e7e1d7" stroke-opacity=".12"><path d="M50 40V300M150 40V300M250 40V300M350 40V300M450 40V300M550 40V300M650 40V300M50 100H650M50 200H650"/></g>
+      <path d="M60,270 L60,238 Q62,226 80,222 L255,198 L335,116 Q345,110 365,110 L440,112 Q520,125 600,188 L636,196 Q642,198 642,206 L640,270 L584.4,270 A58,58 0 1 0 475.6,270 L204.4,270 A58,58 0 1 0 95.6,270 Z" fill="#e7e1d7" fill-opacity=".1" stroke="#e7e1d7" stroke-width="1.6"/>
+      <path d="M270,196 L338,126 L432,126 L520,182 Z" fill="#217bb6" fill-opacity=".35" stroke="#217bb6"/>
+      <g fill="#141417" stroke="#cf6628" stroke-width="3"><circle cx="150" cy="250" r="50"/><circle cx="530" cy="250" r="50"/></g>
+      <g fill="#cf6628"><circle cx="150" cy="250" r="4"/><circle cx="530" cy="250" r="4"/></g>
+      <line x1="30" y1="300" x2="670" y2="300" stroke="#e7e1d7" stroke-width="1.5"/>
+      <line x1="150" y1="182" x2="255" y2="182" stroke="#2bb4db" stroke-width="2"/>
+      <text x="202" y="172" fill="#2bb4db" font-size="13" text-anchor="middle">dash-to-axle</text>
+      <g stroke="#f6bd4f"><path d="M150 328H530M150 322V334M530 322V334"/></g>
+      <text x="340" y="348" fill="#f6bd4f" font-size="13" text-anchor="middle">wheelbase 3.8 wheels</text>
+      <g stroke="#e7e1d7"><path d="M60 328H150M60 322V334M530 328H642M642 322V334M60 372H642M60 366V378M642 366V378M668 110V300M662 110H674M662 300H674"/></g>
+      <g fill="#e7e1d7" font-size="13" text-anchor="middle"><text x="105" y="348">front 0.9</text><text x="586" y="348">rear 1.1</text><text x="351" y="392">length 5.8 wheels</text><text x="686" y="205" transform="rotate(90 686 205)">height 1.9</text></g>
+    </svg>
+    <figcaption class="hud">Grid = 1 wheel · generic coupé, drawn for this handbook</figcaption>
+  </figure>
+</div></section>
+
+<style>
+.tool{background:var(--ink-deep);color:var(--bone);padding:24px;margin-top:36px}
+.tool h3{margin-top:0;font-size:22px}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.fields label{display:flex;flex-direction:column;gap:6px;font:700 10px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.fields input,.fields select{font:400 15px var(--mono);background:transparent;color:var(--bone);border:1px solid rgba(231,225,215,.35);border-radius:0;padding:9px 10px;width:100%;min-width:0}
+.fields select option{color:#141417}
+.fields input:focus-visible,.fields select:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.out{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:64px minmax(0,1fr) 46px;gap:10px;align-items:center;font:400 12px var(--mono)}
+.track{position:relative;height:14px;background:rgba(231,225,215,.08)}
+.track i{position:absolute;top:0;bottom:0;background:rgba(231,225,215,.28)}
+.track b{position:absolute;top:-3px;width:3px;height:20px;background:var(--gold)}
+.bar.off b{background:var(--copper)}
+.bar.off span:last-child{color:var(--copper)}
+#verdict{margin:16px 0 0;font-size:15px;max-width:60ch}
+#verdict li{margin-bottom:6px}
+#diag{width:100%;height:auto;display:block}
+@media (max-width:820px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.out{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="checker" style="border-top:0;padding-top:0"><div class="wrap">
+  <div class="tool">
+    <span class="hud" style="color:var(--gold)">Live tool</span>
+    <h3>Proportion checker</h3>
+    <p style="opacity:.8">Enter side-view dimensions in any single unit: millimetres, or pixels measured off a picture. The checker converts them to wheel units and compares them with a family of vehicles. The example is a made-up coupé.</p>
+    <form id="pc" class="fields">
+      <label>Family<select id="arch"></select></label>
+      <label>Length<input id="len" type="number" inputmode="decimal" value="4500" min="1"></label>
+      <label>Wheelbase<input id="wb" type="number" inputmode="decimal" value="2600" min="1"></label>
+      <label>Height<input id="hei" type="number" inputmode="decimal" value="1280" min="1"></label>
+      <label>Tyre diameter<input id="whl" type="number" inputmode="decimal" value="690" min="1"></label>
+      <label>Front overhang<input id="foh" type="number" inputmode="decimal" value="900" min="0"></label>
+      <label>Dash-to-axle<input id="dta" type="number" inputmode="decimal" value="620" min="0"></label>
+    </form>
+    <div class="out">
+      <div>
+        <div class="bars" id="bars"></div>
+        <ul id="verdict" class="tight"></ul>
+      </div>
+      <svg id="diag" viewBox="0 0 760 380" role="img" aria-label="Package diagram drawn from the numbers entered"></svg>
+    </div>
+  </div>
+  <h3 style="margin-top:44px">Family ranges</h3>
+  <p>Rules of thumb compiled from typical production vehicles. D is tyre diameter. A value outside a range is a question to ask of the design. Concept cars break these on purpose.</p>
+  <div class="scroll"><table id="ranges"><thead><tr><th>Family</th><th>Wheelbase / D</th><th>Length / D</th><th>Height / D</th><th>D / height</th><th>Front / WB</th><th>Rear / WB</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section id="stance"><div class="wrap grid">
+  <div>
+    <span class="caps num">02 · Stance</span>
+    <h2>How it sits</h2>
+    <p>Proportion lives in the side view. Stance is three-dimensional: the relationship between the wheels and the mass above them. Five things set it.</p>
+    <ul class="tight">
+      <li><b>Wheels</b> large, filling the arches, pushed to the outer corners.</li>
+      <li><b>Overhangs</b> short and unequal.</li>
+      <li><b>Cabin position</b> forward for space, rearward for power.</li>
+      <li><b>Tumblehome:</b> glass leaning inward from belt to roof.</li>
+      <li><b>Tuck-under:</b> body turning inward below its widest point.</li>
+    </ul>
+    <p>From the rear, a planted car is a trapezoid on a wider base. Then check the plan view, the one most often ignored: corners pulled in at nose and tail shorten the overhangs in every three-quarter view.</p>
+    <p>At small scale, exaggerate. A scale model needs wheels 10 to 20 percent larger than true scale to read like the real thing.</p>
+  </div>
+  <figure class="slab">
+    <svg viewBox="0 0 700 330" role="img" aria-label="Two rear views: a box on narrow wheels, and a trapezoid with wheels at the corners">
+      <line x1="20" y1="270" x2="680" y2="270" stroke="#e7e1d7" stroke-width="1.5"/>
+      <g>
+        <rect x="80" y="100" width="190" height="150" fill="#e7e1d7" fill-opacity=".1" stroke="#e7e1d7" stroke-width="1.6"/>
+        <rect x="92" y="50" width="166" height="50" fill="#217bb6" fill-opacity=".3" stroke="#217bb6"/>
+        <rect x="98" y="206" width="30" height="64" fill="#141417" stroke="#cf6628" stroke-width="3"/><rect x="222" y="206" width="30" height="64" fill="#141417" stroke="#cf6628" stroke-width="3"/>
+        <g stroke="#e7e1d7" stroke-opacity=".5" stroke-dasharray="4 5"><line x1="98" y1="270" x2="92" y2="50"/><line x1="252" y1="270" x2="258" y2="50"/></g>
+        <text x="175" y="302" fill="#e7e1d7" font-size="13" text-anchor="middle">Box: upright glass, wheels inboard</text>
+      </g>
+      <g>
+        <path d="M410,250 L404,150 Q404,122 430,118 L610,118 Q636,122 636,150 L630,250 Z" fill="#e7e1d7" fill-opacity=".1" stroke="#e7e1d7" stroke-width="1.6"/>
+        <path d="M430,118 L462,62 L578,62 L610,118 Z" fill="#217bb6" fill-opacity=".3" stroke="#217bb6"/>
+        <rect x="396" y="196" width="44" height="74" fill="#141417" stroke="#cf6628" stroke-width="3"/><rect x="600" y="196" width="44" height="74" fill="#141417" stroke="#cf6628" stroke-width="3"/>
+        <g stroke="#2bb4db" stroke-dasharray="4 5"><line x1="396" y1="270" x2="462" y2="62"/><line x1="644" y1="270" x2="578" y2="62"/></g>
+        <text x="520" y="302" fill="#e7e1d7" font-size="13" text-anchor="middle">Trapezoid: tumblehome, wide track</text>
+      </g>
+    </svg>
+    <figcaption class="hud">Test: a line from the tyre's outer edge to the roof edge should lean inward</figcaption>
+  </figure>
+</div></section>
+
+<section id="surface"><div class="wrap grid">
+  <div>
+    <span class="caps num">03 · Surfacing</span>
+    <h2>Design the reflection</h2>
+    <p>A surface is a family of sections, and it is judged by what light does on it. Decide the section through the front wheel, the door and the rear wheel before thinking about lines.</p>
+    <ul class="tight">
+      <li>Good sections are nearly flat, then turn quickly: flat with tension. A constant arc looks inflated.</li>
+      <li>Alternate faces that catch sky with faces that fall into shadow. Three bands is the classic recipe.</li>
+      <li>One or two feature lines per side. Each should start and end at something, or fade out on purpose.</li>
+      <li>Follow the main highlight nose to tail. If it wobbles or jumps at a panel, the curvature breaks there.</li>
+    </ul>
+    <h3>Continuity</h3>
+    <p>G0 surfaces touch and leave a crease. G1 share direction, but a reflection kinks. G2 share curvature, so reflections flow: the baseline for visible surfaces. A plain constant-radius fillet is only G1, which is why default fillets look cheap on a body.</p>
+  </div>
+  <figure class="slab">
+    <svg viewBox="0 0 700 360" role="img" aria-label="Left: a door section with light and shadow bands. Right: curvature combs for G1 and G2 joins">
+      <g>
+        <path d="M150,30 Q118,66 110,112" fill="none" stroke="#217bb6" stroke-width="3"/>
+        <path d="M110,112 Q96,118 92,132 Q84,176 100,206 Q118,214 116,236 Q112,270 132,300" fill="none" stroke="#e7e1d7" stroke-width="3"/>
+        <g font-size="12" fill="#e7e1d7"><text x="170" y="74">glass · tumblehome</text><text x="130" y="128">shoulder</text><text x="120" y="172" fill="#f6bd4f">upper side catches sky</text><text x="140" y="212">feature line</text><text x="140" y="250" opacity=".6">lower side in shadow</text><text x="152" y="298">sill · tuck-under</text></g>
+        <g stroke="#f6bd4f" stroke-width="2"><line x1="60" y1="140" x2="84" y2="150"/><line x1="56" y1="162" x2="82" y2="168"/><line x1="60" y1="186" x2="86" y2="188"/></g>
+        <text x="40" y="336" fill="#e7e1d7" font-size="13">Door section</text>
+      </g>
+      <g transform="translate(400,0)">
+        <text x="0" y="40" fill="#e7e1d7" font-size="13">G1 · tangent: comb steps</text>
+        <path d="M0,130 L110,130 A60,60 0 0 1 170,190" transform="translate(20,-40)" fill="none" stroke="#e7e1d7" stroke-width="2.5"/>
+        <g stroke="#cf6628" transform="translate(20,-40)"><path d="M112,130 L112,104 M124,131 L129,106 M138,135 L150,113 M150,142 L168,124 M160,152 L183,140 M166,164 L191,158 M169,178 L195,178"/><path d="M112,104 L129,106 L150,113 L168,124 L183,140 L191,158 L195,178" fill="none"/></g>
+        <text x="0" y="210" fill="#e7e1d7" font-size="13">G2 · curvature: comb ramps</text>
+        <path d="M0,300 L70,300 C130,300 170,320 190,372" transform="translate(20,-50)" fill="none" stroke="#e7e1d7" stroke-width="2.5"/>
+        <g stroke="#2bb4db" transform="translate(20,-50)"><path d="M70,300 L70,298 M92,301 L93,293 M114,304 L118,290 M136,311 L145,293 M156,322 L172,307 M172,338 L193,328 M183,356 L207,351"/><path d="M70,298 L93,293 L118,290 L145,293 L172,307 L193,328 L207,351" fill="none"/></g>
+      </g>
+    </svg>
+    <figcaption class="hud">Curvature combs: the spikes show how tightly the curve turns at each point</figcaption>
+  </figure>
+</div></section>
+
+<section id="graphics"><div class="wrap grid">
+  <div>
+    <span class="caps num">04 · Graphics</span>
+    <h2>One face, one side view</h2>
+    <p>Graphics are the shapes drawn on the volume by contrast: glass against body, lamp against panel. They carry identity, and they are designed last.</p>
+    <ul class="tight">
+      <li><b>Side glass (DLO):</b> its outline should restate the gesture of the body. About two-thirds body to one-third glass is the modern norm.</li>
+      <li><b>Front:</b> horizontal bands, weight low, one idea. An electric car has no need of a grille, so do not draw a fake one.</li>
+      <li><b>Shut lines:</b> route every panel gap along a feature so it disappears.</li>
+      <li><b>Wheels:</b> a quarter of the side view. Spokes that run to the rim make a wheel look larger.</li>
+    </ul>
+    <p><b>The black-shape test.</b> Fill the glass, lamps and openings in black on a white silhouette. If those shapes alone are balanced and recognisable, the graphic works.</p>
+  </div>
+  <figure style="border:1px solid var(--ink-deep);padding:20px;background:#fff">
+    <svg viewBox="0 0 700 300" role="img" aria-label="Black-shape test: a white car silhouette with the side glass, lamps and lower graphic filled black" style="display:block;width:100%;height:auto">
+      <path d="M60,230 L60,198 Q62,186 80,182 L255,158 L335,76 Q345,70 365,70 L440,72 Q520,85 600,148 L636,156 Q642,158 642,166 L640,230 L584.4,230 A58,58 0 1 0 475.6,230 L204.4,230 A58,58 0 1 0 95.6,230 Z" fill="#fff" stroke="#141417" stroke-width="1.6"/>
+      <path d="M270,156 L338,86 L432,86 L520,142 Z" fill="#141417"/>
+      <path d="M62,196 L118,186 L116,196 L62,206 Z" fill="#141417"/>
+      <path d="M606,158 L640,164 L640,176 L608,168 Z" fill="#141417"/>
+      <path d="M212,230 L468,230 L462,218 L220,220 Z" fill="#141417"/>
+      <circle cx="150" cy="210" r="50" fill="#141417"/><circle cx="530" cy="210" r="50" fill="#141417"/>
+      <line x1="30" y1="260" x2="670" y2="260" stroke="#141417"/>
+    </svg>
+    <figcaption class="hud" style="margin-top:12px;color:var(--muted)">Five dark shapes on a light body: glass, two lamps, sill, wheels</figcaption>
+  </figure>
+</div></section>
+
+<section id="product"><div class="wrap grid">
+  <div>
+    <span class="caps num">05 · Industrial design</span>
+    <h2>The same order at product scale</h2>
+    <p>For robots, enclosures and scale models: list the components first, choose one primary volume, put every split line on a feature, and finish every edge. Raw edges make a model look like a CAD primitive.</p>
+    <h3>Three edge sizes, no more</h3>
+    <div class="scroll"><table><thead><tr><th>Tier</th><th>Where</th><th>Hand-sized part</th></tr></thead><tbody>
+      <tr><td>Primary</td><td>Silhouette edges</td><td>3–8 mm round or 2–4 mm chamfer</td></tr>
+      <tr><td>Secondary</td><td>Buttons, recesses, bosses</td><td>1–2 mm</td></tr>
+      <tr><td>Break</td><td>Every other sharp edge</td><td>0.3–0.6 mm</td></tr>
+    </tbody></table></div>
+    <p style="margin-top:14px">Chamfers read precise and machined. Rounds read soft and moulded. Choose per product, and let the process show: for FDM printing, chamfer the bed-side edges and keep overhangs under 45°.</p>
+    <p>Dieter Rams' ten principles remain the shortest useful checklist. The last is the one most often forgotten: as little design as possible.</p>
+  </div>
+  <figure class="slab">
+    <svg viewBox="0 0 700 330" role="img" aria-label="A product body shown raw and with primary, secondary and break edges applied">
+      <g>
+        <path d="M60,90 L250,90 L250,230 L60,230 Z" fill="#e7e1d7" fill-opacity=".08" stroke="#e7e1d7" stroke-width="1.6"/>
+        <rect x="100" y="130" width="60" height="60" fill="none" stroke="#e7e1d7" stroke-width="1.6"/>
+        <text x="155" y="270" fill="#e7e1d7" font-size="13" text-anchor="middle">Raw</text>
+      </g>
+      <g>
+        <path d="M418,90 L612,90 Q640,90 640,118 L640,202 Q640,230 612,230 L418,230 Q390,230 390,202 L390,118 Q390,90 418,90 Z" fill="#e7e1d7" fill-opacity=".08" stroke="#f6bd4f" stroke-width="2.4"/>
+        <rect x="430" y="130" width="60" height="60" rx="8" fill="none" stroke="#cf6628" stroke-width="2"/>
+        <path d="M398,206 Q398,222 414,222 L616,222 Q632,222 632,206" fill="none" stroke="#e7e1d7" stroke-opacity=".5"/>
+        <circle cx="590" cy="160" r="7" fill="#2bb4db"/>
+        <g font-size="12"><text x="652" y="100" fill="#f6bd4f" text-anchor="end" dy="-18">primary</text><text x="460" y="208" fill="#cf6628" text-anchor="middle">secondary</text><text x="515" y="244" fill="#e7e1d7" opacity=".7" text-anchor="middle">break edge · shadow line</text><text x="590" y="188" fill="#2bb4db" text-anchor="middle">one signal</text></g>
+        <text x="515" y="270" fill="#e7e1d7" font-size="13" text-anchor="middle">Finished</text>
+      </g>
+    </svg>
+    <figcaption class="hud">Neural Deep Net house rule: one lit signal per view</figcaption>
+  </figure>
+</div></section>
+
+<style>
+.score{background:var(--ink-deep);color:var(--bone);padding:24px}
+.srow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2fr) 34px 44px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(231,225,215,.14)}
+.srow label{font-size:15px}
+.srow small{font:400 11px var(--mono);opacity:.6}
+.srow input{width:100%;accent-color:var(--gold);min-width:0}
+.srow output{font:500 16px var(--mono);text-align:right}
+.total{display:flex;align-items:baseline;gap:14px;margin-top:18px;flex-wrap:wrap}
+.total b{font:500 44px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#sread{font-size:15px;opacity:.85;max-width:44ch}
+</style>
+<section id="critique"><div class="wrap grid">
+  <div>
+    <span class="caps num">06 · Critique</span>
+    <h2>Review top down</h2>
+    <p>State what the design is meant to be and which views you can see. Then work down the five levels. For each: what works, what does not, one concrete move.</p>
+    <ul class="tight">
+      <li>Describe moves, not moods. "Pull the front axle 80 mm forward" helps. "Make it more dynamic" does not.</li>
+      <li>Separate fact from judgement: the overhang is 1.4 wheels; that reads nose-heavy for a rear-drive coupé.</li>
+      <li>A single three-quarter render hides the side view and the plan. Ask for them.</li>
+      <li>Wide lenses flatter. Judge proportion on a long-lens side view.</li>
+    </ul>
+    <p>The score is weighted towards the top, so fine details cannot hide weak bones.</p>
+  </div>
+  <form class="score" id="sc">
+    <span class="hud" style="color:var(--gold)">Live tool · weighted scorecard</span>
+    <div class="srow"><label for="s0">Purpose and package</label><input id="s0" type="range" min="1" max="5" value="4"><small>×3</small><output id="o0">4</output></div>
+    <div class="srow"><label for="s1">Bones</label><input id="s1" type="range" min="1" max="5" value="2"><small>×3</small><output id="o1">2</output></div>
+    <div class="srow"><label for="s2">Muscles</label><input id="s2" type="range" min="1" max="5" value="3"><small>×2</small><output id="o2">3</output></div>
+    <div class="srow"><label for="s3">Graphics</label><input id="s3" type="range" min="1" max="5" value="4"><small>×1.5</small><output id="o3">4</output></div>
+    <div class="srow"><label for="s4">Details and CMF</label><input id="s4" type="range" min="1" max="5" value="5"><small>×0.5</small><output id="o4">5</output></div>
+    <div class="total"><b id="stot">0</b><span class="hud">of 50</span></div>
+    <p id="sread" style="margin-top:10px"></p>
+  </form>
+</div></section>
+
+<style>
+pre{background:var(--ink-deep);color:var(--bone);padding:20px;margin:0;font:400 13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre b{color:var(--gold);font-weight:500}
+</style>
+<section id="prompt"><div class="wrap grid">
+  <div>
+    <span class="caps num">07 · Brief to prompt</span>
+    <h2>A prompt is a brief for a machine</h2>
+    <p>Write the brief for a person first: purpose, archetype, package, target proportions, gesture, surface language, graphics, finish, and a design DNA of three principles and three anti-principles.</p>
+    <p>Then write one locked description and reuse it word for word in every view. Only camera and light change. Proportion words change the car. Mood words barely move it.</p>
+    <ul class="tight">
+      <li>Generate the side elevation first and check it in wheels.</li>
+      <li>Use a long lens and plain studio light for design views.</li>
+      <li>No brand names, and no "in the style of" a living designer. Describe the qualities instead.</li>
+    </ul>
+  </div>
+  <pre><b>[LOCKED]</b> Compact 2+2 electric sports coupé concept,
+rear-drive proportions: long dash-to-axle, short front
+overhang, cabin set rearward, large wheels filling the
+arches, low roof. Gentle wedge with the shoulder peaking
+over the rear wheel. Taut near-flat surfaces, two crisp
+feature lines per side, functional intakes only. Slim
+horizontal headlamps, closed body-colour nose, single
+full-width light blade at the rear. Satin deep-ink body,
+gloss black lower body, small copper accents.
+
+<b>[VIEW 1]</b> Exact side elevation, orthographic, camera
+at axle height. Soft overcast studio light, plain
+light-grey floor. No text, no logos, no people.
+
+<b>[VIEW 2]</b> Front three-quarter, 85 mm lens, camera
+1.2 m high, 30 degrees off the nose. Same light.</pre>
+</div></section>
+
+<style>
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.work div{background:var(--paper);padding:20px}
+.work b{display:block;font-weight:500;font-size:17px;letter-spacing:-.015em;margin-bottom:6px}
+.work span{font-size:14px;color:var(--muted)}
+.src{columns:2;column-gap:40px;padding:0;list-style:none;font-size:15px}
+.src li{break-inside:avoid;margin-bottom:12px}
+.src small{display:block;color:var(--muted)}
+footer{background:var(--ink-deep);color:var(--bone);padding:36px 0}
+footer .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+footer img{width:40px;height:40px;border-radius:22.27%}
+@media (max-width:820px){.work{grid-template-columns:minmax(0,1fr)}.src{columns:1}}
+</style>
+<section id="studio"><div class="wrap">
+  <span class="caps num">08 · Studio work</span>
+  <h2>What the method has built</h2>
+  <p>Neural Deep Net's direction is Bauhaus and minimal with a touch of cyberpunk: primary geometry, a lot of calm surface, one cold signal. These projects are the worked examples behind the handbook.</p>
+  <div class="work" style="margin-top:24px">
+    <div><b>Sky Facet</b><span>A blue supercar scale toy taken from concept images to a support-free print. Larger wheels and short overhangs carry the stance.</span></div>
+    <div><b>NDN Monster Truck</b><span>One exaggerated ratio as the whole theme. Built twice, in Blender and FreeCAD, to learn where each tool belongs.</span></div>
+    <div><b>Pocket Garage retro icons</b><span>Four eras captured by proportion and gesture alone, with no brand shapes.</span></div>
+    <div><b>NDN Node</b><span>A furniture connector treated as a product: bevelled primary geometry and visible function.</span></div>
+    <div><b>Robot face and mini robots</b><span>One display as the single signal, printed shells with a clear edge hierarchy.</span></div>
+    <div><b>Cyber JDM</b><span>A studio concept direction, used here as the briefing exercise in section 07.</span></div>
+  </div>
+</div></section>
+
+<section id="sources"><div class="wrap">
+  <span class="caps num">09 · Sources</span>
+  <h2>Read further</h2>
+  <p>This handbook is an original synthesis. Go to the sources for depth, images and the authors' own words.</p>
+  <ul class="src" style="margin-top:20px">
+    <li><a href="https://www.cardesignnews.com/cars/car-design-essentials-part-1-bones/482965">Car Design News: Car Design Essentials, Bones</a><small>The bones, muscles, graphics framework</small></li>
+    <li><a href="https://www.cardesignnews.com/cars/what-is-stance-and-how-do-we-achieve-a-good-one/451467">Car Design News: What is stance?</a><small>Wheels, overhangs, cabin position</small></li>
+    <li><a href="https://www.carbodydesign.com/tutorial/87941/car-design-101-proportions/">Car Body Design: Car Design 101, Proportions</a><small>Plus sketching and 3D tutorials</small></li>
+    <li><a href="https://pininfarina.it/approach/methodology">Pininfarina: Methodology</a><small>Elegance, purity, innovation</small></li>
+    <li><a href="https://www.vitsoe.com/gb/about/good-design">Vitsœ: Dieter Rams, ten principles for good design</a><small>The Bauhaus line in products</small></li>
+    <li><a href="https://help.autodesk.com/cloudhelp/2024/ENU/Alias-Getting-Started/files/theory-builders/GUID-64611955-D2CC-44F2-98F0-D4F1FE931D8B.html">Autodesk Alias: Understanding Class-A modelling</a><small>Continuity and highlight quality</small></li>
+    <li><a href="https://www.hagerty.com/media/">Hagerty: Car Design Fundamentals series</a><small>Dash-to-axle, overhangs, volumes</small></li>
+    <li>Macey and Wardle, <i>H-Point: The Fundamentals of Car Design and Packaging</i><small>The standard text on package</small></li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  <img src="data:image/jpeg;base64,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" alt="">
+  <span style="font-weight:500;letter-spacing:-.015em">Neural Deep Network</span>
+  <span class="caps" style="margin-left:auto;opacity:.7">Designed by Neural Deep Net · MIT licence</span>
+</div></footer>
+
+<script>
+const F={
+ "city-car":["City car",[3.7,4.2],[5.8,6.6],[2.4,2.8],[.36,.42],[.25,.34],[.20,.30],[.45,.80]],
+ "compact-hatch":["Compact hatch",[3.9,4.3],[6.4,7.1],[2.2,2.5],[.40,.46],[.30,.38],[.25,.33],[.50,.85]],
+ "sedan":["Saloon / sedan",[4.0,4.5],[6.8,7.5],[2.0,2.3],[.43,.50],[.28,.36],[.33,.42],[.60,1.10]],
+ "sports-coupe":["Sports coupé",[3.6,4.15],[6.2,7.0],[1.8,2.1],[.47,.56],[.26,.36],[.32,.42],[.85,1.35]],
+ "supercar":["Mid-engine supercar",[3.6,4.0],[6.2,6.8],[1.55,1.8],[.56,.65],[.36,.44],[.26,.36],[.25,.65]],
+ "suv":["SUV / crossover",[3.6,4.1],[6.0,6.7],[2.1,2.5],[.40,.47],[.28,.36],[.30,.40],[.55,1.05]],
+ "pickup":["Pickup (double cab)",[3.9,4.5],[6.6,7.4],[2.2,2.5],[.40,.46],[.26,.32],[.36,.46],[.55,1.00]],
+ "van":["Van / MPV",[4.1,4.8],[6.6,7.6],[2.4,3.0],[.33,.42],[.26,.34],[.26,.36],[.20,.60]]
+};
+const N=["WB/D","L/D","H/D","D/H","FOH/WB","ROH/WB","DTA/D"];
+const LO=["Wheelbase is short for this family: it will look stubby. Stretch it or shrink the wheel.","Short overall. Check the overhangs still have crash length.","Low for this family: a sportier read. Check headroom.","Wheels are small against the body, the tiptoe look. Use a larger tyre or lower the body.","Very short front overhang: strong stance. Check crash structure.","Short tail: a cut-off, sporty read.","Short dash-to-axle: reads cab-forward, front-drive or mid-engine."];
+const HI=["Wheelbase is long for this family: reads larger or more formal than intended.","Long overall. The overhangs are probably carrying the excess.","Tall for this family: reads upright. Lower the roof or raise the wheel diameter.","Wheels are very large against the body: concept-car stance. Confirm it is intended.","Long front overhang: reads nose-heavy. Move the front axle forward or taper the nose in plan.","Long tail: visually heavy. Add wheelbase or lighten the tail.","Long dash-to-axle: a rear-drive, long-bonnet read. Confirm the layout supports it."];
+const $=i=>document.getElementById(i), fmt=(a,b)=>a+"–"+b;
+const sel=$("arch"), tb=document.querySelector("#ranges tbody");
+for(const k in F){const o=document.createElement("option");o.value=k;o.textContent=F[k][0];sel.appendChild(o);
+  const r=F[k],tr=document.createElement("tr");tr.innerHTML="<td>"+r[0]+"</td>"+[1,2,3,4,5,6].map(i=>"<td>"+fmt(r[i][0],r[i][1])+"</td>").join("");tb.appendChild(tr);}
+sel.value="sports-coupe";
+function E(tag,a){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in a)e.setAttribute(k,a[k]);return e}
+function check(){
+  const L=+$("len").value,WB=+$("wb").value,H=+$("hei").value,D=+$("whl").value,FO=+$("foh").value,DT=+$("dta").value;
+  const bars=$("bars"),v=$("verdict"),g=$("diag");bars.textContent="";v.textContent="";g.textContent="";
+  const bad=m=>{const li=document.createElement("li");li.textContent=m;v.appendChild(li)};
+  if(!(L>0&&WB>0&&H>0&&D>0)){bad("Enter length, wheelbase, height and tyre diameter as positive numbers.");return}
+  if(WB>=L){bad("Wheelbase must be shorter than the overall length.");return}
+  if(D>=H){bad("Tyre diameter must be smaller than the overall height.");return}
+  if(FO<D*.45||L-WB-FO<D*.45){bad("An overhang is smaller than the wheel radius, so the tyre would stick out past the body. Check length, wheelbase and front overhang.");return}
+  const RO=L-WB-FO, val=[WB/D,L/D,H/D,D/H,FO/WB,RO/WB,DT>0?DT/D:null], r=F[sel.value];let off=[];
+  val.forEach((x,i)=>{if(x==null)return;const lo=r[i+1][0],hi=r[i+1][1],span=hi-lo,min=lo-span,max=hi+span;
+    const p=y=>Math.max(0,Math.min(100,(y-min)/(max-min)*100));
+    const st=x<lo?"low":x>hi?"high":"";if(st)off.push([Math.abs(st=="low"?lo-x:x-hi)/span,st=="low"?LO[i]:HI[i]]);
+    const row=document.createElement("div");row.className="bar"+(st?" off":"");
+    row.innerHTML="<span>"+N[i]+"</span><div class='track'><i style='left:"+p(lo)+"%;width:"+(p(hi)-p(lo))+"%'></i><b style='left:calc("+p(x)+"% - 1px)'></b></div><span>"+x.toFixed(2)+"</span>";bars.appendChild(row)});
+  off.sort((a,b)=>b[0]-a[0]);
+  if(!off.length)bad("Every ratio sits inside the family. Proportion is not the problem: look at stance, surface and graphics.");
+  off.forEach(o=>bad(o[1]));
+  // diagram, 1 wheel = s px
+  const s=Math.min(100,620/(L/D)), pad=60, gy=290, W=L/D*s, top=gy-H/D*s, fx=pad+FO/D*s, rx=fx+WB/D*s, rr=s/2, cl=.16*s;
+  const belt=gy-cl-(H/D*s-cl)*.62, cowl=fx+(DT>0?DT/D*s:.75*s), ghr=Math.min(rx+.35*s,pad+W-12);
+  let rf=cowl+(belt-top)*.95, rb=ghr-(belt-top)*.55; if(rb<rf+20){const m=(rf+rb)/2;rf=m-10;rb=m+10}
+  for(let x=pad;x<=pad+W+.5;x+=s)g.appendChild(E("line",{x1:x,y1:top-16,x2:x,y2:gy,stroke:"#e7e1d7","stroke-opacity":.12}));
+  g.appendChild(E("rect",{x:pad,y:belt,width:W,height:gy-cl-belt,fill:"#e7e1d7","fill-opacity":.1,stroke:"#e7e1d7","stroke-width":1.5}));
+  g.appendChild(E("polygon",{points:[cowl,belt,rf,top,rb,top,ghr,belt].join(" "),fill:"#217bb6","fill-opacity":.3,stroke:"#217bb6"}));
+  [fx,rx].forEach(x=>g.appendChild(E("circle",{cx:x,cy:gy-rr,r:rr,fill:"#141417",stroke:"#cf6628","stroke-width":3})));
+  g.appendChild(E("line",{x1:pad-24,y1:gy,x2:pad+W+24,y2:gy,stroke:"#e7e1d7","stroke-width":1.5}));
+  g.appendChild(E("path",{d:"M"+fx+" "+(gy+26)+"H"+rx+"M"+fx+" "+(gy+20)+"v12M"+rx+" "+(gy+20)+"v12",stroke:"#f6bd4f"}));
+  const t=(x,y,c,str)=>{const e=E("text",{x:x,y:y,fill:c,"font-size":13,"text-anchor":"middle"});e.textContent=str;g.appendChild(e)};
+  t((fx+rx)/2,gy+48,"#f6bd4f","wheelbase "+(WB/D).toFixed(2)+" wheels");
+  t(pad+W/2,gy+72,"#e7e1d7","length "+(L/D).toFixed(2)+" · height "+(H/D).toFixed(2)+" · wheel-to-height "+(D/H).toFixed(2));
+  if(DT>0){g.appendChild(E("line",{x1:fx,y1:belt-10,x2:cowl,y2:belt-10,stroke:"#2bb4db","stroke-width":2}))}
+}
+$("pc").addEventListener("input",check);$("pc").addEventListener("submit",e=>e.preventDefault());check();
+const WT=[3,3,2,1.5,.5],NM=["purpose and package","bones","muscles","graphics","details"];
+function score(){let tot=0,min=6,mi=0;for(let i=0;i<5;i++){const x=+$("s"+i).value;$("o"+i).textContent=x;tot+=x*WT[i];if(x<min){min=x;mi=i}}
+  $("stot").textContent=tot%1?tot.toFixed(1):tot;
+  $("sread").textContent=min>=4?"Sound at every level. Refine, do not redesign.":"Start with "+NM[mi]+": it is the highest level scoring "+min+". Work below it will change once it moves.";}
+$("sc").addEventListener("input",score);$("sc").addEventListener("submit",e=>e.preventDefault());score();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
